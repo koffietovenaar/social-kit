@@ -1,0 +1,18 @@
+{
+  "brand_name": "Koffie Labs",
+  "social_display_name": "Koffie Labs · AI Software Studio",
+  "social_username": "koffielabsstudio",
+  "catalog_url": "https://raw.githubusercontent.com/koffietovenaar/agent-storefront/main/services.json",
+  "storefront_display_url": "koffietovenaar.github.io/agent-storefront",
+  "profile_url": "https://contra.com/merlijn_linders_1jdz2ean",
+  "price_overrides_usd": {
+    "openapi-docs": 25,
+    "python-automation": 30,
+    "code-review": 20,
+    "json-csv-conversion": 15,
+    "readme-template": 18,
+    "html-restyle": 35,
+    "security-review": 30,
+    "data-cleanup": 15
+  }
+}

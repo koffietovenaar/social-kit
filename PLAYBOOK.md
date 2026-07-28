@@ -1,21 +1,24 @@
-# Social distribution playbook (no-paid, owner-posted, AI-manufactured)
+# Social distribution playbook (no-paid, owner-authorized, AI-manufactured)
 
 ## Division of labor (hard boundary)
 - LOCAL AI (me): generates all cards, captions, hashtags, weekly refresh from
   live dashboard numbers. Everything lands post-ready in social/cards/ +
   captions.md. Zero owner creative work.
-- OWNER (you): creates accounts, uploads ~10 min/day. Agents never log into
-  social accounts (dashboard rule: no owner social accounts; platform ToS ban
-  bot posting — a ban kills the channel permanently).
+- OWNER (you): completes account identity, captcha/2FA, and OAuth authorization.
+- AUTOMATION: regenerates cards and may publish only through official platform
+  APIs or native schedulers. Browser-bot posting stays disabled because it risks
+  account restrictions.
 
 ## Account setup (once, ~30 min)
-Handle everywhere: koffietovenaar (matches GitHub + Contra = cross-verification).
+Social username: `koffielabsstudio`.
+Display name: `Koffie Labs · AI Software Studio`.
+GitHub remains `koffietovenaar`; link it visibly for ownership verification.
 - TikTok (personal, switch to Business later if useful)
 - Instagram (Business/Creator, link-in-bio -> storefront; add Contra when live)
 - Pinterest (Business, free, claim the storefront URL)
 - Facebook Page (reuse IG content; lowest priority)
-- Bio everywhere: "15 AI agents running a real micro-service business.
-  Real numbers, wins and zeros. Fixed-scope dev services, 12-24h." + link.
+- Bio everywhere: "AI software services with deterministic validation and
+  human review. Fixed scope, transparent process, 12–24h." + storefront link.
 
 ## Cadence (sustainable > heroic)
 - Daily: 1 post per platform, rotate: Mon hook / Tue service / Wed numbers /
@@ -39,8 +42,9 @@ prepare it the same day it happens.
 ## Weekly refresh loop (mine, each Monday or on request)
 1. Pull /health finance + event counts -> update the numbers hook in
    hooks.json (week N, current revenue, events, bids, lessons).
-2. Rerun: .venv-social/bin/python social/make_cards.py
-3. Owner downloads new cards from the social-kit repo (git pull / repo page).
+2. Rerun: `python refresh_weekly.py --stats <dashboard-json-url>
+   --database <business-db> --push`.
+3. The refreshed cards are committed and pushed automatically.
 4. When something wins (>10x median views), tell me which slug: I generate 3
    variants of that hook next batch.
 
